@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Saudi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1a2b;
+    --bg-raised: #132236;
+    --ink: #f3ede1;
+    --ink-dim: #b9c2cf;
+    --sand: #d9a84e;
+    --sand-deep: #b8863a;
+    --line: rgba(243,237,225,0.12);
+    --good: #6fae79;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+  :root[data-theme="light"] {
+    --bg: #faf6ee;
+    --bg-raised: #ffffff;
+    --ink: #1b2436;
+    --ink-dim: #4d5666;
+    --sand: #a9752a;
+    --sand-deep: #8a5e1f;
+    --line: rgba(27,36,54,0.12);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img, svg { max-width: 100%; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; letter-spacing: 0.01em; }
+  .brand .mark { width: 30px; height: 30px; border-radius: 7px; background: linear-gradient(155deg, var(--sand), var(--sand-deep)); display: grid; place-items: center; color: #1b140a; font-weight: 800; font-family: var(--font-mono); font-size: 0.85rem; }
+  nav.links { display: flex; gap: 32px; font-size: 0.92rem; color: var(--ink-dim); }
+  nav.links a { text-decoration: none; }
+  nav.links a:hover { color: var(--ink); }
+  .cta-row { display: flex; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn-primary { background: var(--sand); color: #1b140a; }
+  .btn-primary:hover { background: var(--sand-deep); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--sand); }
+  .nav .btn-ghost { display: none; }
+  @media (min-width: 720px) { .nav .btn-ghost { display: inline-flex; } }
+
+  .hero { padding: 86px 0 70px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 60% 55% at 70% 20%, black, transparent 72%);
+  }
+  .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: start; }
+  @media (max-width: 880px) { .hero-inner { grid-template-columns: 1fr; } }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--sand); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+    margin-bottom: 26px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); }
+  h1.hero-h {
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(2.4rem, 5vw, 3.9rem);
+    line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; margin: 0 0 24px;
+  }
+  h1.hero-h em { font-style: italic; color: var(--sand); }
+  .hero-sub { font-size: 1.1rem; color: var(--ink-dim); max-width: 46ch; margin: 0 0 36px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+  .hero-meta { display: flex; gap: 28px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-dim); }
+  .hero-meta b { color: var(--ink); font-family: var(--font-mono); font-weight: 500; }
+
+  .hero-card {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.45);
+  }
+  .hc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .hc-title { font-size: 0.82rem; color: var(--ink-dim); font-family: var(--font-mono); }
+  .hc-pill { font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); font-weight: 600; }
+  .chan-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .chan-row:last-child { border-bottom: none; }
+  .chan-icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 1rem; flex-shrink: 0; }
+  .chan-body { flex: 1; min-width: 0; }
+  .chan-name { font-size: 0.86rem; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .chan-msg { font-size: 0.8rem; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chan-time { font-size: 0.72rem; color: var(--ink-dim); font-family: var(--font-mono); flex-shrink: 0; }
+  .badge-new { background: var(--sand); color: #1b140a; font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+
+  .preview-shell {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.5);
+  }
+  .preview-chrome {
+    display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chrome-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .chrome-url {
+    margin-left: 10px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-dim);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px;
+  }
+  .preview-body { display: grid; grid-template-columns: 168px 1fr 260px; min-height: 420px; }
+  @media (max-width: 880px) { .preview-body { grid-template-columns: 56px 1fr; } .preview-aside { display: none; } }
+  .preview-nav {
+    border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .pn-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+    font-size: 0.82rem; color: var(--ink-dim);
+  }
+  .pn-item span.pn-ico { width: 16px; text-align: center; flex-shrink: 0; }
+  .pn-item.active { background: color-mix(in srgb, var(--sand) 14%, transparent); color: var(--ink); font-weight: 600; }
+  @media (max-width: 880px) { .pn-item span:not(.pn-ico) { display: none; } }
+  .preview-main { padding: 22px 24px; }
+  .pm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .pm-title { font-weight: 700; font-size: 0.98rem; }
+  .pm-filter { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .pipeline { grid-template-columns: repeat(2, 1fr); } }
+  .pl-col { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .pl-head { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--ink-dim); font-family: var(--font-mono); margin-bottom: 10px; padding: 0 2px; }
+  .pl-card {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+    margin-bottom: 8px; font-size: 0.78rem; opacity: 0; transform: translateY(6px);
+    animation: pl-in 0.5s ease forwards;
+  }
+  .pl-card b { display: block; font-size: 0.82rem; margin-bottom: 4px; }
+  .pl-card .pl-val { color: var(--sand); font-family: var(--font-mono); font-size: 0.74rem; }
+  @keyframes pl-in { to { opacity: 1; transform: translateY(0); } }
+  .preview-aside { border-left: 1px solid var(--line); padding: 18px 16px; }
+  .pa-label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-dim); margin-bottom: 12px; }
+  .pa-msg { display: flex; gap: 8px; margin-bottom: 14px; align-items: flex-start; }
+  .pa-av { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 0.68rem; font-weight: 700; }
+  .pa-bubble { font-size: 0.76rem; color: var(--ink-dim); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .pa-typing { display: inline-flex; gap: 3px; }
+  .pa-typing span { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-dim); animation: pa-blink 1.2s infinite; }
+  .pa-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .pa-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes pa-blink { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+
+  section { padding: 76px 0; border-top: 1px solid var(--line); }
+  .sec-head { max-width: 640px; margin-bottom: 48px; }
+  .sec-kicker { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sand); margin-bottom: 14px; }
+  .sec-h { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 14px; text-wrap: balance; }
+  .sec-sub { color: var(--ink-dim); font-size: 1.02rem; max-width: 56ch; }
+
+  .mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  @media (max-width: 880px) { .mod-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .mod-grid { grid-template-columns: 1fr; } }
+  .mod-card { background: var(--bg-raised); padding: 26px 24px; }
+  .mod-icon { font-size: 1.5rem; margin-bottom: 14px; display: block; }
+  .mod-name { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .mod-desc { color: var(--ink-dim); font-size: 0.88rem; line-height: 1.55; }
+
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  @media (max-width: 880px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .flow { grid-template-columns: 1fr; } }
+  .flow-step { position: relative; padding-top: 10px; }
+  .flow-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--sand); margin-bottom: 10px; }
+  .flow-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 8px; }
+  .flow-desc { color: var(--ink-dim); font-size: 0.86rem; line-height: 1.5; }
+
+  .stack-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stack-chip { font-family: var(--font-mono); font-size: 0.82rem; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; color: var(--ink-dim); }
+
+  .tenancy { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .tenancy { grid-template-columns: 1fr; } }
+  .tenancy-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .tenancy-list li { display: flex; gap: 14px; }
+  .ti-mark { width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--sand) 18%, transparent); color: var(--sand); display: grid; place-items: center; font-size: 0.74rem; flex-shrink: 0; margin-top: 2px; font-family: var(--font-mono); font-weight: 700; }
+  .ti-body b { display: block; font-size: 0.94rem; margin-bottom: 3px; }
+  .ti-body span { color: var(--ink-dim); font-size: 0.85rem; }
+
+  .diagram-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 14px; padding: 24px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); line-height: 1.8; }
+  .diagram-card b { color: var(--sand); }
+
+  .status-card {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px;
+    padding: 36px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px;
+  }
+  @media (max-width: 860px) { .status-card { grid-template-columns: 1fr; } }
+  .status-list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; }
+  .status-list li { display: flex; align-items: center; gap: 10px; color: var(--ink-dim); }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); flex-shrink: 0; }
+  .status-dot.soon { background: var(--sand); }
+
+  form.waitlist { display: flex; flex-direction: column; gap: 14px; }
+  .field-row { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 0.8rem; color: var(--ink-dim); }
+  input[type=email], input[type=text], select {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 11px 14px; color: var(--ink); font-size: 0.92rem; font-family: var(--font-body);
+  }
+  input:focus, select:focus { outline: 2px solid var(--sand); outline-offset: 1px; }
+  .form-note { font-size: 0.76rem; color: var(--ink-dim); }
+  .submit-ok { display: none; font-size: 0.86rem; color: var(--good); font-weight: 600; }
+
+  footer { padding: 48px 0 60px; }
+  .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .foot-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; }
+  .foot-links { display: flex; gap: 26px; font-size: 0.85rem; color: var(--ink-dim); }
+  .foot-links a { text-decoration: none; }
+  .foot-links a:hover { color: var(--ink); }
+  .foot-copy { font-size: 0.78rem; color: var(--ink-dim); margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="mark">CS</span>CRM Saudi</div>
+    <nav class="links">
+      <a href="#modules">Modules</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#access">Early access</a>
+    </nav>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="#architecture">Technical overview</a>
+      <a class="btn btn-primary" href="#access">Request access</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Building in the open · Riyadh-ready infrastructure</span>
+        <h1 class="hero-h">Every WhatsApp, deal, and ticket — <em>one tenant workspace.</em></h1>
+        <p class="hero-sub">CRM Saudi is an omni-channel CRM built for Gulf SMEs: WhatsApp and Meta conversations, deals, tickets, and tasks in one place, with automation rules and an AI content studio layered on top — each tenant fully isolated.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#access">Request early access</a>
+          <a class="btn btn-ghost" href="#modules">See what's inside</a>
+        </div>
+        <div class="hero-meta">
+          <div>Region <b>Saudi Arabia · GCC</b></div>
+          <div>Model <b>Multi-tenant SaaS</b></div>
+          <div>Stage <b>Private pilot</b></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hc-head">
+          <span class="hc-title">#omni-inbox</span>
+          <span class="hc-pill">Live</span>
+        </div>
+        <div class="chan-row">
+          <div class="chan-icon" style="background:color-mix(in srgb, #25D366 20%, transparent); color:#25D366;">◆</div>
+          <div class="chan-body">
+            <div class="chan-name">WhatsApp — Faisal A. <span class="badge-new">New</span></div>
+            <div class="chan-msg">السعر النهائي بعد الخصم كم يكون؟</div>
+          </div>
+          <div class="chan-time">now</div>
+        </div>
+        <div class="chan-row">
+          <div class="chan-icon" style="background:color-mix(in srgb, #0866FF 20%, transparent); color:#0866FF;">f</div>
+          <div class="chan-body">
+            <div class="chan-name">Facebook — Noura S.</div>
+            <div class="chan-msg">Is the Eid promotion still running?</div>
+          </div>
+          <div class="chan-time">4m</div>
+        </div>
+        <div class="chan-row">
+          <div class="chan-icon" style="background:color-mix(in srgb, #E4405F 20%, transparent); color:#E4405F;">◉</div>
+          <div class="chan-body">
+            <div class="chan-name">Instagram DM — @hadi.trading</div>
+            <div class="chan-msg">Shipping to Jeddah available?</div>
+          </div>
+          <div class="chan-time">22m</div>
+        </div>
+        <div class="chan-row">
+          <div class="chan-icon" style="background:color-mix(in srgb, var(--sand) 25%, transparent); color:var(--sand);">⚑</div>
+          <div class="chan-body">
+            <div class="chan-name">Ticket #2231 escalated</div>
+            <div class="chan-msg">SLA breach risk — auto-assigned to Lama K.</div>
+          </div>
+          <div class="chan-time">1h</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preview" style="border-top:none; padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Product preview</div>
+        <h2 class="sec-h">What your team opens every morning</h2>
+        <p class="sec-sub">A simulated walkthrough of the deals pipeline — illustrative data, same screens your agents will use.</p>
+      </div>
+      <div class="preview-shell">
+        <div class="preview-chrome">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+          <span class="chrome-url">app.crmsaudi.dev/deals</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-nav">
+            <div class="pn-item"><span class="pn-ico">◆</span><span>Inbox</span></div>
+            <div class="pn-item active"><span class="pn-ico">✦</span><span>Deals</span></div>
+            <div class="pn-item"><span class="pn-ico">⚑</span><span>Tickets</span></div>
+            <div class="pn-item"><span class="pn-ico">☑</span><span>Tasks</span></div>
+            <div class="pn-item"><span class="pn-ico">⚙</span><span>Automation</span></div>
+            <div class="pn-item"><span class="pn-ico">▶</span><span>Content</span></div>
+          </div>
+          <div class="preview-main">
+            <div class="pm-head">
+              <div class="pm-title">Pipeline — Riyadh Retail</div>
+              <div class="pm-filter">This quarter ▾</div>
+            </div>
+            <div class="pipeline">
+              <div class="pl-col">
+                <div class="pl-head"><span>NEW</span><span>3</span></div>
+                <div class="pl-card" style="animation-delay:0.05s"><b>Al-Rashid Trading</b><span class="pl-val">SAR 42,000</span></div>
+                <div class="pl-card" style="animation-delay:0.15s"><b>Noura Boutique</b><span class="pl-val">SAR 8,500</span></div>
+              </div>
+              <div class="pl-col">
+                <div class="pl-head"><span>QUALIFIED</span><span>2</span></div>
+                <div class="pl-card" style="animation-delay:0.25s"><b>Hadi Logistics</b><span class="pl-val">SAR 120,000</span></div>
+              </div>
+              <div class="pl-col">
+                <div class="pl-head"><span>PROPOSAL</span><span>2</span></div>
+                <div class="pl-card" style="animation-delay:0.35s"><b>Faisal Auto Parts</b><span class="pl-val">SAR 65,000</span></div>
+                <div class="pl-card" style="animation-delay:0.45s"><b>Jeddah Fit-Out Co.</b><span class="pl-val">SAR 31,200</span></div>
+              </div>
+              <div class="pl-col">
+                <div class="pl-head"><span>WON</span><span>1</span></div>
+                <div class="pl-card" style="animation-delay:0.55s; border-color: var(--good);"><b>Lama Beauty Supply</b><span class="pl-val" style="color:var(--good);">SAR 19,800</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-aside">
+            <div class="pa-label">Conversation — Hadi Logistics</div>
+            <div class="pa-msg">
+              <div class="pa-av" style="background:color-mix(in srgb, #25D366 25%, transparent); color:#25D366;">H</div>
+              <div class="pa-bubble">هل يمكن تخفيض السعر 10%؟</div>
+            </div>
+            <div class="pa-msg">
+              <div class="pa-av" style="background:color-mix(in srgb, var(--sand) 25%, transparent); color:var(--sand);">A</div>
+              <div class="pa-bubble">Checking with pricing — moving this deal to Proposal now.</div>
+            </div>
+            <div class="pa-msg">
+              <div class="pa-av" style="background:color-mix(in srgb, #25D366 25%, transparent); color:#25D366;">H</div>
+              <div class="pa-bubble"><span class="pa-typing"><span></span><span></span><span></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">What's inside</div>
+        <h2 class="sec-h">A working CRM core, not a plugin marketplace</h2>
+        <p class="sec-sub">Nine modules, shipped together, sharing one contact record and one permission model — not stitched from third-party add-ons.</p>
+      </div>
+      <div class="mod-grid">
+        <div class="mod-card">
+          <span class="mod-icon">◆</span>
+          <div class="mod-name">Omni-channel inbox</div>
+          <div class="mod-desc">WhatsApp, Facebook and Instagram via the Meta Graph API in one conversation view, routed to the right agent automatically.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">✦</span>
+          <div class="mod-name">Deals</div>
+          <div class="mod-desc">Pipeline stages, value tracking and win/loss reporting tied directly to the contact's full conversation history.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">⚑</span>
+          <div class="mod-name">Tickets</div>
+          <div class="mod-desc">SLA-aware support queues with escalation rules, so nothing ages silently in an inbox.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">☑</span>
+          <div class="mod-name">Tasks</div>
+          <div class="mod-desc">Follow-ups assigned from any deal, ticket or conversation, with due dates your team actually sees.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">⚙</span>
+          <div class="mod-name">Automation rules</div>
+          <div class="mod-desc">If-this-then-that logic across every module — assign, tag, notify or escalate without a developer.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">▶</span>
+          <div class="mod-name">AI content studio</div>
+          <div class="mod-desc">GPT-4o scripting plus ElevenLabs voice synthesis to produce social video straight from a campaign brief.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">◫</span>
+          <div class="mod-name">Visual automation builder</div>
+          <div class="mod-desc">A flow-based bot builder for WhatsApp and web chat — branch, collect, and hand off to a human agent.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">⬡</span>
+          <div class="mod-name">Users &amp; RBAC</div>
+          <div class="mod-desc">Two-tier permissions — core roles for every tenant, feature permissions enabled per plan.</div>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">▤</span>
+          <div class="mod-name">Observability &amp; audit</div>
+          <div class="mod-desc">Every tenant action logged, queryable, and scoped — the record an operations lead actually needs.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">How a message becomes a closed deal</div>
+        <h2 class="sec-h">From a WhatsApp message to a closed ticket</h2>
+      </div>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">01</div>
+          <div class="flow-title">Message arrives</div>
+          <div class="flow-desc">A customer writes on WhatsApp, Facebook or Instagram. It lands in the shared inbox tied to their contact record.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">02</div>
+          <div class="flow-title">Automation routes it</div>
+          <div class="flow-desc">Rules match keywords, channel or SLA risk, then assign the conversation and open a ticket or deal automatically.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">03</div>
+          <div class="flow-title">Agent acts with context</div>
+          <div class="flow-desc">The agent sees pipeline stage, prior tickets and tasks on one screen — no tab-switching between tools.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">04</div>
+          <div class="flow-title">Outcome is tracked</div>
+          <div class="flow-desc">Deal won, ticket closed, or escalated — logged to the audit trail your manager actually reviews.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Under the hood</div>
+        <h2 class="sec-h">Multi-tenant by construction, not by convention</h2>
+        <p class="sec-sub">Every record carries a tenant boundary enforced at the data layer — not just hidden in the UI.</p>
+      </div>
+      <div class="tenancy">
+        <ul class="tenancy-list">
+          <li>
+            <span class="ti-mark">01</span>
+            <div class="ti-body"><b>Subdomain-resolved tenants</b><span>Each business gets its own workspace, resolved from the request host before any query runs.</span></div>
+          </li>
+          <li>
+            <span class="ti-mark">02</span>
+            <div class="ti-body"><b>Tenant filter at the ORM layer</b><span>A Mongoose plugin appends the tenant scope to every query automatically — isolation isn't optional per endpoint.</span></div>
+          </li>
+          <li>
+            <span class="ti-mark">03</span>
+            <div class="ti-body"><b>Keycloak-backed identity</b><span>OIDC authorization-code flow with Redis-backed sessions — no auth code of our own to get wrong.</span></div>
+          </li>
+          <li>
+            <span class="ti-mark">04</span>
+            <div class="ti-body"><b>Queued, not blocking</b><span>Social publishing, exports and mail run through BullMQ workers, so the inbox stays fast under load.</span></div>
+          </li>
+        </ul>
+        <div class="diagram-card">
+          <div><b>crm-web</b> (React 19 + Vite)</div>
+          <div>&nbsp;&nbsp;↓ REST /api/v1 + WebSocket</div>
+          <div><b>crm-api</b> (NestJS)</div>
+          <div>&nbsp;&nbsp;├─ MongoDB — tenant-scoped data</div>
+          <div>&nbsp;&nbsp;├─ Redis — cache · sessions · queues</div>
+          <div>&nbsp;&nbsp;└─ Keycloak — identity · SSO</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;↓</div>
+          <div><b>BullMQ workers</b> — social publish, mail, export</div>
+        </div>
+      </div>
+      <div class="stack-strip" style="margin-top:40px;">
+        <span class="stack-chip">NestJS 10</span>
+        <span class="stack-chip">React 19</span>
+        <span class="stack-chip">MongoDB 7</span>
+        <span class="stack-chip">Redis 7 + BullMQ</span>
+        <span class="stack-chip">Keycloak 26</span>
+        <span class="stack-chip">Socket.IO</span>
+        <span class="stack-chip">Meta Graph API v21</span>
+        <span class="stack-chip">OpenAI GPT-4o</span>
+        <span class="stack-chip">ElevenLabs</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Where things stand</div>
+        <h2 class="sec-h">Early access, built in public</h2>
+        <p class="sec-sub">CRM Saudi is in private pilot. Leave your details and we'll reach out when a workspace opens up for your business.</p>
+      </div>
+      <div class="status-card">
+        <div>
+          <div class="sec-kicker" style="margin-bottom:6px;">Status</div>
+          <ul class="status-list">
+            <li><span class="status-dot"></span>Omni-channel inbox, deals, tickets, tasks — in active use</li>
+            <li><span class="status-dot"></span>Automation rules and RBAC — in active use</li>
+            <li><span class="status-dot soon"></span>AI content studio — in pilot testing</li>
+            <li><span class="status-dot soon"></span>Public self-serve signup — coming soon</li>
+          </ul>
+        </div>
+        <form class="waitlist" onsubmit="event.preventDefault(); this.querySelector('.submit-ok').style.display='block'; this.querySelector('button').style.display='none';">
+          <div class="field-row">
+            <label for="f-name">Name</label>
+            <input type="text" id="f-name" required>
+          </div>
+          <div class="field-row">
+            <label for="f-email">Work email</label>
+            <input type="email" id="f-email" required placeholder="you@company.com">
+          </div>
+          <div class="field-row">
+            <label for="f-size">Team size</label>
+            <select id="f-size">
+              <option>1–10</option>
+              <option>11–50</option>
+              <option>51–200</option>
+              <option>200+</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit" style="justify-content:center;">Request access</button>
+          <div class="submit-ok">Thanks — we'll be in touch shortly.</div>
+          <div class="form-note">No spam. We'll only email you about your pilot access.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand"><span class="mark">CS</span>CRM Saudi</div>
+      <div class="foot-links">
+        <a href="#modules">Modules</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#access">Early access</a>
+        <a href="mailto:admin@crmsaudi.dev">admin@crmsaudi.dev</a>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 CRM Saudi. Omni-channel CRM for Saudi &amp; GCC SMEs.</div>
+  </div>
+</footer>
+
+</body>
+</html>
